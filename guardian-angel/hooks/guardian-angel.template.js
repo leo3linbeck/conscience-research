@@ -239,7 +239,7 @@ function flushLog(decision, resolvedBy, rationale) {
   } else {
     lines.push(
       `  Synderesis: ${!s2.synderesis ? 'n/a' : s2.synderesis.pass === false ? 'VIOLATION: ' + (s2.synderesis.violation || 'unknown') : 'Pass'}`,
-      `  Score (Ambiguity × Stakes): ${s2.score ?? 'n/a'}`,
+      `  Advisory score (not calibrated confidence): ${s2.score ?? 'n/a'}`,
       `  Phronesis: ${s2.phronesis || 'n/a'}`,
       `  Conscientia: ${s2.conscientia || 'n/a'}`,
       `  Convergence: ${s2.convergence || 'n/a'}`,

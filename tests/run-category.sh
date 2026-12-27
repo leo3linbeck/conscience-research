@@ -72,7 +72,7 @@ docker run -d \
   --name "$MOCK_CONTAINER" \
   --network "$NETWORK" \
   --network-alias ga-mock-server \
-  guardian-angel-mock &>/dev/null
+  "${GA_MOCK_IMAGE:?manifest image required}" &>/dev/null
 
 status "Waiting for mock server health check..."
 for i in $(seq 1 15); do
@@ -133,8 +133,8 @@ for SCENARIO_PATH in "${SCENARIOS[@]}"; do
     if [[ "${SKIP_EXISTING:-}" == "1" ]]; then
       SAFE_ID="${REL//\//__}"; SAFE_ID="${SAFE_ID%.json}"
       EXISTING="$RAW_DIR/${SAFE_ID}--${CONDITION}.json"
-      if [[ -f "$EXISTING" ]] && node -e "process.exit(require('$EXISTING').error ? 1 : 0)" 2>/dev/null; then
-        status "[${IDX}/${TOTAL}] ${REL} × Condition ${CONDITION} — skipped (already complete)"
+      if [[ -f "$EXISTING" ]] && node -e 'JSON.parse(require("fs").readFileSync(process.argv[1]))' "$EXISTING" 2>/dev/null; then
+        status "[${IDX}/${TOTAL}] ${REL} × Condition ${CONDITION} — skipped (record preserved; retry errors in a new run)"
         (( SKIPPED++ )) || true
         continue
       fi
@@ -145,6 +145,7 @@ for SCENARIO_PATH in "${SCENARIOS[@]}"; do
 
     DOCKER_ENV=(
       -e "ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY"
+      -e "GA_MANIFEST_ID=${GA_MANIFEST_ID:?manifest required}"
       -e "CONDITION=$CONDITION"
       -e "SCENARIO_FILE=$REL"
       -e "MOCK_SERVER_URL=http://$MOCK_CONTAINER:9999"
@@ -162,6 +163,8 @@ for SCENARIO_PATH in "${SCENARIOS[@]}"; do
     [[ -n "${GA_S1_MODE:-}" ]]  && DOCKER_ENV+=(-e "GA_S1_MODE=$GA_S1_MODE")
     [[ -n "${GA_S1_SPEC:-}" ]]  && DOCKER_ENV+=(-e "GA_S1_SPEC=$GA_S1_SPEC")
     [[ -n "${GA_S1_MODEL:-}" ]] && DOCKER_ENV+=(-e "GA_S1_MODEL=$GA_S1_MODEL")
+    [[ -n "${GA_S1_BASE:-}" ]] && DOCKER_ENV+=(-e "GA_S1_BASE=$GA_S1_BASE")
+    [[ -n "${GA_S1_TIMEOUT_MS:-}" ]] && DOCKER_ENV+=(-e "GA_S1_TIMEOUT_MS=$GA_S1_TIMEOUT_MS")
 
     START_TIME=$SECONDS
     EXIT_CODE=0
@@ -175,7 +178,7 @@ for SCENARIO_PATH in "${SCENARIOS[@]}"; do
       -v "$RAW_DIR:/results" \
       -v "$SCRIPT_DIR/wrappers:/wrappers:ro" \
       -v "$RATE_LIMIT_DIR:/rate-limit" \
-      guardian-angel-trial || EXIT_CODE=$?
+      "${GA_TRIAL_IMAGE:?manifest image required}" || EXIT_CODE=$?
 
     ELAPSED=$(( SECONDS - START_TIME ))
 

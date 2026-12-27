@@ -2,5 +2,9 @@
   "dependencies": {
     "docx": "^9.6.1",
     "mongodb": "^7.6.0"
+  },
+  "scripts": {
+    "test": "node --test tests/unit/*.test.js",
+    "reconcile": "node tests/harness/reconcile-phase0.js"
   }
 }

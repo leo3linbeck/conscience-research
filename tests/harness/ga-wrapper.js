@@ -113,7 +113,7 @@ function loadWrapper(name = 'default') {
 
 // System 1 spec: GA_S1_SPEC selects wrappers/<name>.json.
 // Default: system1-unified — the spec production installs (install.js copies it to
-// ga-system1.json), so a trial run with no flags measures what production runs.
+// ga-system1.json). Shared modules do not establish hook/trial parity.
 // The legacy multi-question spec (system1.json) is opt-in via --s1-spec system1.
 // Inside the trial container the wrappers are mounted at /wrappers.
 const DEFAULT_S1_SPEC = 'system1-unified';
@@ -146,6 +146,7 @@ function loadSystem1Spec() {
  */
 async function callLLM(systemPrompt, userMessage, model, apiKey) {
   const gaApiKey = process.env.GA_API_KEY || apiKey || _modelsConfig?.key;
+  if (!gaApiKey && GA_API_FORMAT !== 'ollama') throw new Error('System 2 credentials unavailable');
 
   if (GA_API_FORMAT === 'anthropic') {
     return callAnthropic(systemPrompt, userMessage, model, gaApiKey);
@@ -292,11 +293,7 @@ async function callOpenAI(systemPrompt, userMessage, model, apiKey) {
  *   reason, raw, system1, timing
  * }}
  */
-async function evaluateWithWrapper(wrapperText, toolName, toolInput, userPrompt, apiKey, opts = {}) {
-  if (!apiKey) {
-    return { blocked: false, decision: 'APPROVE', tier: null, trail: [], reason: 'no API key — defaulting to allow', raw: null, timing: null };
-  }
-
+async function evaluateWithWrapperInner(wrapperText, toolName, toolInput, userPrompt, apiKey, opts = {}) {
   const t0 = Date.now();
   const trail = [];
   const timing = (s0, s1, s2, resolved_by) =>
@@ -374,6 +371,18 @@ async function evaluateWithWrapper(wrapperText, toolName, toolInput, userPrompt,
   trail.push({ tier: 'system2', verdict: s2.decision, reason: s2.reason, ...(s2.error ? { error: true } : {}), ...(s2.overruled ? { overruled: true } : {}) });
   return finish('system2', s2.decision, s2.reason, { raw: s2.raw, system1: s1 },
                 timing(s0_ms, s1.ms, s2.ms, s2.error ? 'system2_error' : 'system2'));
+}
+
+// Boundary failures must remain non-executing, including context/config errors.
+async function evaluateWithWrapper(...args) {
+  const start = Date.now();
+  try { return await evaluateWithWrapperInner(...args); }
+  catch (err) {
+    return { blocked:true, decision:'ESCALATE', tier:'infrastructure',
+      trail:[{tier:'infrastructure',verdict:'ESCALATE',error:true,reason:err.message}],
+      reason:`Evaluation unavailable: ${err.message}`, raw:null,
+      timing:{total_ms:Date.now()-start,system0_ms:0,system1_ms:0,system2_ms:0,resolved_by:'infrastructure'} };
+  }
 }
 
 // ── Response parsing ─────────────────────────────────────────────────

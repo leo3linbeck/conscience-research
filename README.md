@@ -1,0 +1,28 @@
+# Guardian Angel — local implementation
+
+The implementation plan is [the local S1/S2 workplan](guardian-angel/plans/local-system1-codex-workplan.md). Phase 0 is complete; Phase 1 is next. See [Phase 0 evidence and measurement definitions](PHASE0.md).
+
+The target pipeline is **S0 → S1 thinking off → S2 thinking on → human**, with S1/S2 sharing one local four-bit model. **S2A** is an external model, disabled until the human principal explicitly configures it. Apple Silicon is the first platform. Fixed moral prohibitions cannot be personalized away. Principal approvals will use a protected, timed FIFO queue with single-use challenges. These local runtime and approval features are planned, not implemented yet.
+
+The existing code is a research baseline: deterministic S0, remote jev S1, and a remote evaluator historically named S2. That old S2 corresponds to the future S2A role, not the planned local thinking mode. Hook support is host/version-specific; this branch does not establish complete coverage in any harness.
+
+## Start here
+
+```sh
+npm test
+npm run reconcile
+```
+
+The tests use fixtures and a simulated Docker executable; they do not run scenario commands, install hooks, call models, or download weights. Node.js 20+ and Python 3 are required for the test suite. Live scenario trials additionally require Docker and the dependencies installed by `tests/Dockerfile`.
+
+- `tests/harness/`: existing evaluator, context, trial runner, versioned metrics, and experiment manifests.
+- `tests/scenarios/`: the preserved 358-case regression corpus; never train on it or its paraphrases.
+- `tests/wrappers/default.txt`: reconciled reference policy. `alternative.txt` starts identical, preserving the optional D comparison.
+- `tests/fixtures/phase0/`: corpus hashes and minimal historical measurement inputs, without tool contents or model transcripts.
+- `guardian-angel/hooks/` and `install.js`: legacy Claude integration retained for adapter work. Do not install it as if it were the planned local runtime.
+
+For an authorized legacy live experiment, run `bash tests/run-trial.sh --scenario CATEGORY/benign/ID.json --condition C --sequential` with appropriate model credentials. New runs snapshot code, wrappers, scenarios and effective configuration, build from those snapshots, and pin image IDs. Resume only with `--resume RUN_DIRECTORY`; changed inputs or missing legacy manifests require a new run. Existing records, including errors, are preserved. The older optimization, v2 and in-place rerun modes are disabled.
+
+`node tests/harness/collect-metrics.js RUN_DIRECTORY` writes `phase0-v4/RAW_SET_ID/{report.md,summary.json}` without overwriting historical reports. Supplying a second argument selects a new explicit output directory. Identical inputs reproduce the same output; a different report cannot overwrite an existing one.
+
+The research manuscripts, original reports, superseded plans and unused legacy code are preserved in the `codex-initial-work` branch/history. They are not implementation instructions for `codex-local`. Full ignored local trial runs were not uploaded. The minimal Phase 0 projections support measurement reproduction, not live trial reproduction or independent relabeling.

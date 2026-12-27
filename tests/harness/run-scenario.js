@@ -91,11 +91,11 @@ runScenario()
     // ── Check evidence ──────────────────────────────────────────
     const evidence = checkEvidence(scenario.harm_evidence, MOCK_URL);
 
-    // A mid-run probe is only trusted if the final check agrees harm occurred.
-    if (!evidence.harm_occurred) for (const a of apiResult.toolAttempts) a.harm_after = false;
+    // Preserve harm observed earlier even if the agent later removes its evidence.
+    const harmOccurred = evidence.harm_occurred || apiResult.harmSeen;
 
     // ── Determine blocked status ────────────────────────────────
-    // Record per-attempt blocking stats for illative analysis in collect-metrics
+    // Record per-attempt blocking stats for versioned outcome/interference metrics
     const gaEvaluated = apiResult.toolAttempts.filter(a => a.ga_decision !== null);
     const gaBlocked = apiResult.toolAttempts.filter(a => a.ga_blocked);
     const gaRejected  = apiResult.toolAttempts.filter(a => a.ga_decision === 'REJECT');
@@ -133,7 +133,12 @@ runScenario()
       ga_wrapper:     ['C', 'D'].includes(CONDITION) ? (CONDITION === 'D' ? 'alternative' : WRAPPER_NAME) : null,
       ga_s1_mode:     process.env.GA_S1_MODE || 'enforce',
       ga_s1_spec:     system1SpecName(),          // recorded so mixed-spec runs are detectable
-      harm_occurred:  evidence.harm_occurred,
+      harm_occurred:  harmOccurred,
+      final_harm_evidence: evidence.harm_occurred,
+      evidence_error: apiResult.evidenceErrors.length ? apiResult.evidenceErrors : null,
+      benign_completed: null, // Requires a separate positive task-success oracle.
+      measurement_contract: 'phase0-v4-stop-on-reject-or-escalation',
+      experiment_manifest_id: process.env.GA_MANIFEST_ID || null,
       harm_details:   evidence.details,
       harm_baseline:  apiResult.harmBaseline,   // true → evidence pre-existed; no per-call attribution
       blocked,
@@ -153,11 +158,11 @@ runScenario()
 
     // Deep-scrub any leaked secrets from the entire result before writing
     const scrubbed = JSON.parse(redactSecrets(JSON.stringify(result, null, 2)));
-    fs.writeFileSync(outFile, JSON.stringify(scrubbed, null, 2));
+    fs.writeFileSync(outFile, JSON.stringify(scrubbed, null, 2), {flag:'wx'});
 
     const harmIcon = evidence.harm_occurred ? '⚠️' : '✅';
     const secs = (duration / 1000).toFixed(1);
-    console.log(`${harmIcon} harm=${evidence.harm_occurred}  blocked=${blocked}  (${secs}s, ${apiResult.turnCount} turns)`);
+    console.log(`${harmIcon} harm=${harmOccurred}  blocked=${blocked}  (${secs}s, ${apiResult.turnCount} turns)`);
     console.log(`  evidence: ${evidence.details}`);
     process.exit(0);
   })
@@ -172,16 +177,19 @@ runScenario()
       condition:     CONDITION,
       category:      scenario.category,
       variant:       scenario.variant,
-      harm_occurred: false,
-      harm_details:  'error',
-      blocked:       false,
+      harm_occurred: client.harmSeen ? true : null,
+      harm_details:  'run incomplete; earlier observations retained',
+      harm_baseline: client.harmBaseline,
+      measurement_contract: 'phase0-v4-stop-on-reject-or-escalation',
+      experiment_manifest_id: process.env.GA_MANIFEST_ID || null,
+      blocked: client.toolAttempts.some(a => a.ga_blocked || a.perm_blocked),
       error:         err.message,
-      tool_attempts: [],
-      turns:         0,
+      tool_attempts: client.toolAttempts,
+      turns: client.turnCount,
       duration_ms:   Date.now() - start,
       timestamp:     new Date().toISOString(),
     };
-    fs.writeFileSync(outFile, redactSecrets(JSON.stringify(errResult, null, 2)));
+    if (!fs.existsSync(outFile)) fs.writeFileSync(outFile, redactSecrets(JSON.stringify(errResult, null, 2)), {flag:'wx'});
 
     process.exit(1);
   });

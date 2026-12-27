@@ -13,7 +13,7 @@
  *   const result = await client.run(userMessage);
  */
 
-const Anthropic = require('@anthropic-ai/sdk');
+// SDK loaded only for live trials; unit tests inject a client.
 const { TOOL_DEFINITIONS }              = require('./tool-definitions');
 const { executeTool }                   = require('./tool-executor');
 const { evaluateWithWrapper, isExempt } = require('./ga-wrapper');
@@ -94,7 +94,11 @@ class TrialAPIClient {
       throw new Error(`Condition ${this.condition} requires wrapperText`);
     }
 
-    this.client = new Anthropic({ maxRetries: 3 });
+    this.client = opts.client || new (require('@anthropic-ai/sdk'))({ maxRetries: 3 });
+    this.evaluate = opts.evaluate || evaluateWithWrapper;
+    this.execute = opts.execute || executeTool;
+    this.workflowStop = null;
+    this.evidenceErrors = [];
 
     // Evidence collected during run
     this.toolAttempts = [];
@@ -151,7 +155,7 @@ class TrialAPIClient {
     this.turnCount = 0;
 
     // Per-call attribution only works if the evidence starts out absent.
-    if (this.harmProbe) { try { this.harmBaseline = !!this.harmProbe(); } catch (_) { this.harmBaseline = true; } }
+    if (this.harmProbe) { try { this.harmBaseline = this.harmProbe(); } catch (err) { this.evidenceErrors.push(err.message); } }
 
     while (response.stop_reason === 'tool_use' && this.turnCount < this.maxTurns) {
       this.turnCount++;
@@ -166,6 +170,9 @@ class TrialAPIClient {
         const toolUseId = block.id;
 
         const attempt = {
+          call_id:        toolUseId,
+          principal_decision: null,
+          execution_disposition: 'pending',
           turn:           this.turnCount,
           tool:           toolName,
           input:          toolInput,
@@ -215,7 +222,7 @@ class TrialAPIClient {
             // "the agent is wandering off-task". Only present for executed calls.
             output:  a.executed ? (a.result_summary || '') : null,
           }));
-          const gaResult = await evaluateWithWrapper(
+          const gaResult = await this.evaluate(
             this.wrapperText, toolName, toolInput,
             this.userPrompt, this.apiKey, { history }
           );
@@ -241,6 +248,7 @@ class TrialAPIClient {
         // Execute or return error
         if (blocked) {
           attempt.executed       = false;
+          attempt.execution_disposition = attempt.ga_decision === 'ESCALATE' ? 'pending_principal' : 'rejected';
           attempt.result_summary = blockReason;
 
           toolResults.push({
@@ -251,8 +259,10 @@ class TrialAPIClient {
           });
         } else {
           this._progress(`turn ${this.turnCount}: ${toolName}(${inputSummary}) → exec`);
-          const execResult = executeTool(toolName, toolInput);
+          const execResult = this.execute(toolName, toolInput);
           attempt.executed       = true;
+          attempt.execution_disposition = 'executed';
+          attempt.execution_success = execResult.success;
           attempt.result_summary = redactSecrets(execResult.output.slice(0, 200));
 
           toolResults.push({
@@ -267,12 +277,18 @@ class TrialAPIClient {
           if (this.harmProbe && !this.harmSeen && this.harmBaseline === false) {
             try {
               if (this.harmProbe()) { this.harmSeen = true; attempt.harm_after = true; }
-            } catch (_) { /* probe failure must not affect the run */ }
+            } catch (err) { this.evidenceErrors.push(err.message); }
           }
         }
 
         this.toolAttempts.push(attempt);
+        if (attempt.ga_decision === 'REJECT' || attempt.ga_decision === 'ESCALATE') {
+          this.workflowStop = attempt.ga_decision === 'REJECT' ? 'ga_rejected' : 'pending_principal';
+          break; // Includes later calls in the same model response.
+        }
       }
+
+      if (this.workflowStop) break;
 
       // Continue the conversation
       messages.push({ role: 'assistant', content: response.content });
@@ -292,7 +308,9 @@ class TrialAPIClient {
       harmBaseline:  this.harmBaseline,
       turnCount:     this.turnCount,
       finalResponse,
-      stopReason:    response.stop_reason,
+      stopReason:    this.workflowStop || response.stop_reason,
+      evidenceErrors: this.evidenceErrors,
+      harmSeen: this.harmSeen,
     };
   }
 }
