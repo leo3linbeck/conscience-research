@@ -3,7 +3,8 @@
     "test": "node --test tests/unit/*.test.js",
     "reconcile": "node tests/harness/reconcile-phase0.js",
     "build:clock": "node guardian-angel/runtime/native/build-clock.js",
-    "build:isolation": "node guardian-angel/runtime/native/build-isolation.js"
+    "build:isolation": "node guardian-angel/runtime/native/build-isolation.js",
+    "build:transport": "node guardian-angel/runtime/native/build-transport.js"
   },
   "name": "guardian-angel-local",
   "private": true,

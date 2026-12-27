@@ -34,6 +34,8 @@ The peer fields `kernelVerified`, `principalClientVerified`, `interactionProtect
 
 ## Native transport next
 
+A subsequent [native transport prototype](native-transport-v1.md) validates socket peer audit tokens and code signatures in separate processes. The production adapter and principal channel remain unimplemented.
+
 Use separately scoped native channels for host submission and principal decisions. The proposed macOS route is an XPC bridge with OS-bound peer identity and a pinned signing requirement for the principal client; [Apple's code-signing requirement API](https://developer.apple.com/documentation/foundation/nsxpcconnection/setcodesigningrequirement(_:)) is the mechanism to investigate against the exact deployment OS/SDK. A signing check identifies code, not a human action or protection from actor UI automation. Do not use a request-supplied PID or bundle ID as peer evidence. A Unix socket UID check alone also cannot certify the principal application or human presence.
 
 Before enabling that bridge, record the exact OS/SDK, signing requirement and entitlements; verify rejection of forged peers, unsigned/replaced clients, connections from the actor UID, debug injection and actor computer-use access. The client must verify the service identity too. The bridge must bound message size, pending work and connection lifetime, keep native channel objects out of serialized payloads, and preserve service failure as held/unexecuted. Repeat the sentinel tests across actual isolated identities before claiming enforcement. The present checkout and tests run as the development user and do not establish those OS guarantees.
