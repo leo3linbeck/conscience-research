@@ -1,5 +1,7 @@
 # Phase 1 local contract, version 1
 
+The subsequent [service-boundary slice](service-boundary-v1.md) adds ownership, a restricted host facade and crash-prefix recovery; its deployment limitations remain explicit.
+
 This is the first executable Phase 1 slice, not completion of the phase or a deployed approval service. `runtime/` contains a dependency-injected evaluator, controlled dispatcher, synchronous approval state machine and fsynced JSONL ledger. The tests use a fake backend and controlled elapsed clock. No MLX worker, trusted UI, host certification, model quality or latency result is claimed. Legacy hook and trial orchestration still use the remote research path; their historical “S2” is the future S2A role. They have not been silently switched to this prototype.
 
 ## Normalized call

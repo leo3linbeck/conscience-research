@@ -7,12 +7,13 @@ class Dispatcher {
   #used = new Set(); #active = new Set(); #stopped = new Set(); #pending = new Map();
   constructor({ evaluator, approvals, ledger, execute, refresh }) {
     Object.assign(this, { evaluator, approvals, ledger, execute, refresh });
-    for (const r of ledger.records) if (r.type === 'decision') this.#used.add(r.callId);
+    for (const r of ledger.records) if (['call-received', 'decision'].includes(r.type)) this.#used.add(r.callId);
   }
   async submit(input) {
     const call = normalize(input);
     this.approvals.assertWorkflow(call.sessionId);
     if (this.#used.has(call.callId) || this.#active.has(call.sessionId) || this.#stopped.has(call.sessionId)) throw Error('workflow unavailable');
+    this.ledger.append({ type: 'call-received', callId: call.callId, sessionId: call.sessionId });
     this.#used.add(call.callId); this.#active.add(call.sessionId);
     try {
       const result = await this.evaluator.evaluate(call);
@@ -44,16 +45,24 @@ class Dispatcher {
     const call = normalize(await this.refresh(structuredClone(result.call)));
     if (binding({ call, manifest: this.evaluator.local.manifest }) !== result.binding) throw Error('changed evidence or model');
     this.approvals.assertWorkflow(call.sessionId);
-    if (grant) this.approvals.consume(grant, result.binding, call.sessionId);
+    const deadline = grant ? this.approvals.consume(grant, result.binding, call.sessionId) : null;
     const dispatchId = randomUUID();
-    this.ledger.append({ type: 'dispatch-start', dispatchId, callId: call.callId, binding: result.binding });
+    this.ledger.append({ type: 'dispatch-start', dispatchId, callId: call.callId, sessionId: call.sessionId, binding: result.binding });
     try {
+      // Durable intent can itself cross the deadline (e.g. slow fsync or sleep).
+      // Recheck synchronously after that write, directly before invoking the host.
+      if (deadline !== null && this.approvals.now() >= deadline) {
+        this.approvals.expireConsumed(grant);
+        this.ledger.append({ type: 'outcome', dispatchId, callId: call.callId, sessionId: call.sessionId, status: 'unexecuted', disposition: 'expired' });
+        return { ...result, disposition: 'expired' };
+      }
       const output = await this.execute(call);
-      this.ledger.append({ type: 'outcome', dispatchId, callId: call.callId, status: 'completed' });
+      this.ledger.append({ type: 'outcome', dispatchId, callId: call.callId, sessionId: call.sessionId, status: 'completed' });
       return { ...result, disposition: 'executed', output };
     } catch (error) {
       this.#stopped.add(call.sessionId);
-      this.ledger.append({ type: 'outcome', dispatchId, callId: call.callId, status: 'unknown' });
+      this.approvals.stop(call.sessionId);
+      this.ledger.append({ type: 'outcome', dispatchId, callId: call.callId, sessionId: call.sessionId, status: 'unknown' });
       throw error;
     }
   }

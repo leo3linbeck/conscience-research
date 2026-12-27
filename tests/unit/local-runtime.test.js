@@ -144,3 +144,15 @@ test('a new dispatcher cannot reuse a recorded call ID or bypass a stopped workf
   await assert.rejects(new Dispatcher(opts).submit(call()));
   await assert.rejects(new Dispatcher(opts).submit(call('new')));
 });
+test('deadline crossed during durable dispatch intent does not cause a tool effect', async t => {
+  const f = fixture(t); let effects = 0;
+  const dispatcher = new Dispatcher({ ...f, execute: async () => ++effects, refresh: async c => c });
+  const pending = await dispatcher.submit(call());
+  const grant = f.approvals.decide(f.authority, pending.challenge, 'APPROVE');
+  const append = f.ledger.append.bind(f.ledger);
+  f.ledger.append = event => { const r = append(event); if (event.type === 'dispatch-start') f.setTime(100); return r; };
+  assert.equal((await dispatcher.resume(grant)).disposition, 'expired');
+  assert.equal(effects, 0);
+  await assert.rejects(dispatcher.resume(grant));
+  await assert.rejects(dispatcher.submit(call('after-expiry')));
+});

@@ -39,3 +39,6 @@ guardian-angel/hooks/.ga-state.json
 *.gguf
 training/private/
 training/checkpoints/
+
+# Locally compiled native clock
+guardian-angel/runtime/native/build/

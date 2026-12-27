@@ -3,29 +3,38 @@ const { randomUUID } = require('node:crypto');
 // In-process reference core, NOT an authentication server. Only a protected service
 // may hold the principal capability. No actor-facing transport is provided.
 class Approvals {
-  #authority; #entries = new Map(); #stopped = new Set(); #paused = new Set(); #sequence = 0; #lastTime = -Infinity;
+  #authority; #entries = new Map(); #stopped = new Set(); #paused = new Set(); #sequence = 0; #lastTime = -Infinity; #clockFailed = false;
   constructor({ principalId, authority, clock, ledger, ttlMs = 300000, capacity = 32 }) {
     if (!authority || !clock || !ledger || !Number.isFinite(ttlMs) || ttlMs <= 0 || !Number.isSafeInteger(capacity) || capacity < 1) throw Error('invalid approval configuration');
     Object.assign(this, { principalId, clock, ledger, ttlMs, capacity, epoch: randomUUID() });
     this.#authority = authority;
     for (const r of ledger.records) {
-      if (r.type === 'workflow-stop') this.#stopped.add(r.sessionId);
-      if (r.type === 'issued') this.#paused.add(r.sessionId);
+      if (r.type === 'workflow-stop' || (['decision', 'human-decision'].includes(r.type) && r.verdict === 'REJECT')) this.#stopped.add(r.sessionId);
+      if (r.type === 'issued' || r.type === 'call-received' || r.type === 'expired') this.#paused.add(r.sessionId);
+      if (r.type === 'outcome' && r.status === 'completed') this.#paused.delete(r.sessionId);
+      if (r.type === 'outcome' && r.status === 'unknown') this.#stopped.add(r.sessionId);
     }
     // Old challenges/grants cannot survive a new service epoch. Never replay tools.
     const old = ledger.records.filter(r => r.type === 'dispatch-start');
     for (const r of old) if (!ledger.records.some(o => o.type === 'outcome' && o.dispatchId === r.dispatchId)) {
-      ledger.append({ type: 'outcome', dispatchId: r.dispatchId, callId: r.callId, status: 'unknown' });
+      if (r.sessionId) this.#stopped.add(r.sessionId);
+      ledger.append({ type: 'outcome', dispatchId: r.dispatchId, callId: r.callId, sessionId: r.sessionId, status: 'unknown' });
     }
     ledger.append({ type: 'approval-epoch', epoch: this.epoch, priorState: 'invalidated' });
   }
   audit(type, e, extra = {}) { this.ledger.append({ type, requestId: e?.requestId, callId: e?.callId, sessionId: e?.sessionId, sequenceInQueue: e?.sequence, epoch: this.epoch, ...extra }); }
   authenticate(authority) { if (authority !== this.#authority) { this.audit('invalid-principal'); throw Error('unauthenticated'); } }
   now() {
-    const now = this.clock.now();
-    if (!Number.isFinite(now) || now < this.#lastTime) {
+    if (this.#clockFailed) throw Error('uncertain clock');
+    let now;
+    try {
+      now = this.clock.now();
+      if (!Number.isFinite(now) || now < 0 || now < this.#lastTime) throw Error('invalid clock');
+    } catch {
+      this.#clockFailed = true;
       for (const e of this.#entries.values()) if (['pending', 'approved'].includes(e.state)) {
-        this.audit('clock-invalidated', e); e.state = 'cancelled'; this.#paused.add(e.sessionId);
+        e.state = 'cancelled'; this.#paused.add(e.sessionId);
+        this.audit('clock-invalidated', e);
       }
       throw Error('uncertain clock');
     }
@@ -82,11 +91,17 @@ class Approvals {
     this.audit('principal-retry', { sessionId }); this.#paused.delete(sessionId);
     // Caller must freshly evaluate evidence and use a new call ID.
   }
+  expireConsumed(grant) {
+    const e = this.#entries.get(grant?.requestId);
+    if (!e || e.state !== 'consumed' || e.grant !== grant.token || this.now() < e.expiresAt) throw Error('invalid expired grant');
+    this.audit('expired', e); e.state = 'expired'; this.#paused.add(e.sessionId);
+  }
   consume(grant, binding, sessionId) {
     this.sweep();
     const e = this.#entries.get(grant?.requestId);
     if (!e || e.state !== 'approved' || e.grant !== grant.token || e.binding !== binding || e.sessionId !== sessionId || this.#stopped.has(sessionId) || this.#paused.has(sessionId)) throw Error('invalid grant');
     this.audit('grant-consumed', e); e.state = 'consumed';
+    return e.expiresAt;
   }
 }
 module.exports = { Approvals };

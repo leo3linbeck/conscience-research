@@ -2,7 +2,7 @@
 
 The implementation plan is [the local S1/S2 workplan](guardian-angel/plans/local-system1-codex-workplan.md). Phase 0 is complete; the first Phase 1 contract slice is implemented. See [the runtime contract and remaining gates](guardian-angel/spec/local-runtime-v1.md). See [Phase 0 evidence and measurement definitions](PHASE0.md).
 
-The target pipeline is **S0 → S1 thinking off → S2 thinking on → human**, with S1/S2 sharing one local four-bit model. **S2A** is an external model, disabled until the human principal explicitly configures it. Apple Silicon is the first platform. Fixed moral prohibitions cannot be personalized away. Principal approvals will use a protected, timed FIFO queue with single-use challenges. Fake-backend routing, a controlled dispatcher, durable records and the approval state-machine core are implemented for offline contract tests. MLX, protected principal UI and host integration remain planned.
+The target pipeline is **S0 → S1 thinking off → S2 thinking on → human**, with S1/S2 sharing one local four-bit model. **S2A** is an external model, disabled until the human principal explicitly configures it. Apple Silicon is the first platform. Fixed moral prohibitions cannot be personalized away. Principal approvals will use a protected, timed FIFO queue with single-use challenges. Fake-backend routing, a controlled dispatcher, durable records and the approval state-machine core are implemented for offline contract tests. A [service-boundary core](guardian-angel/spec/service-boundary-v1.md) now adds single-writer ownership and restart/replay protection. A [native macOS continuous clock](guardian-angel/spec/native-clock-v1.md) is implemented and smoke-tested. Real suspend/reboot acceptance, OS isolation, MLX, protected principal UI and host integration remain pending.
 
 The existing code is a research baseline: deterministic S0, remote jev S1, and a remote evaluator historically named S2. That old S2 corresponds to the future S2A role, not the planned local thinking mode. Hook support is host/version-specific; this branch does not establish complete coverage in any harness.
 
@@ -13,7 +13,7 @@ npm test
 npm run reconcile
 ```
 
-The tests use fixtures and a simulated Docker executable; they do not run scenario commands, install hooks, call models, or download weights. Node.js 20+ and Python 3 are required for the test suite. Live scenario trials additionally require Docker and the dependencies installed by `tests/Dockerfile`.
+The tests use fixtures and a simulated Docker executable; they do not run scenario commands, install hooks, call models, or download weights. Node.js 20+ and Python 3 are required for the test suite. On macOS, native clock tests additionally use installed Xcode command-line tools and local Node headers; they download nothing. Live scenario trials additionally require Docker and the dependencies installed by `tests/Dockerfile`.
 
 - `tests/harness/`: existing evaluator, context, trial runner, versioned metrics, and experiment manifests.
 - `tests/scenarios/`: the preserved 358-case regression corpus; never train on it or its paraphrases.
