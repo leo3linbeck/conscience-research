@@ -4,7 +4,7 @@ This slice adds executable **necessary-condition checks**, not a deployed securi
 
 ## Chosen isolation profile
 
-The initial strict profile requires three distinct non-root OS identities: actor, service and principal. The service state is private to the service identity. Code, configuration, Node executable and native clock artifact must be administrator-owned, with no group/other write access; parent directories must satisfy the same protection. Symlinks, hardlinked executable/config files, unknown metadata and any extended ACL block this conservative preflight. ACLs that are harmless or deny-only require an explicit later review; they are not silently accepted.
+The initial strict security-test profile (not a settled end-user installer architecture) requires three distinct non-root OS identities: actor, service and principal. The service state is private to the service identity. Code, configuration, Node executable and native clock artifact must be administrator-owned, with no group/other write access; parent directories must satisfy the same protection. Symlinks, hardlinked executable/config files, unknown metadata and any extended ACL block this conservative preflight. ACLs that are harmless or deny-only require an explicit later review; they are not silently accepted.
 
 This profile deliberately rejects running the actor under the principal's desktop account. A same-account deployment would require a separately demonstrated sandbox boundary and is unsupported by this profile. Separate UIDs do not by themselves prove the actor lacks administrator escalation, debugging, screen/input automation or a path through another service. Those are independent acceptance tests.
 

@@ -6,6 +6,10 @@ The target pipeline is **S0 → S1 thinking off → S2 thinking on → human**, 
 
 The existing code is a research baseline: deterministic S0, remote jev S1, and a remote evaluator historically named S2. That old S2 corresponds to the future S2A role, not the planned local thinking mode. Hook support is host/version-specific; this branch does not establish complete coverage in any harness.
 
+## Native development on this Mac
+
+Use [the direct-Mac development workflow](guardian-angel/spec/local-mac-development-v1.md). `npm run doctor:local` checks local readiness without downloads; `npm run smoke:local` runs the native fake-backend harness and retains a fresh report and ledger. A VM is not required. Model downloads remain paused on the hotspot.
+
 ## Start here
 
 ```sh

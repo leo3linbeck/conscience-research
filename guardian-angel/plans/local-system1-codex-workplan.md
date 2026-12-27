@@ -4,6 +4,10 @@ Status: Phase 0 completed on 2026-12-27; Phase 1 has an initial offline contract
 Research baseline: `f663477`, before gift procurement. Phase 0 is preserved on `codex-initial-work`; `codex-local` carries the focused implementation files.
 Confirmed by the principal: Apple Silicon Macs first; core moral prohibitions remain fixed; personalization is limited to context, preferences, and thresholds. S1 runs with thinking off; escalation invokes S2 with thinking on using the same locally loaded model. External-model escalation is named S2A and is disabled by default; the principal may explicitly enable it and select its model and credentials. Default GA adjudication remains fully local. This supersedes the earlier proposal to disable S2 by default.
 
+## Current development environment
+
+The principal selected direct native development on the existing M5 Max Mac. The VM download was cancelled on a hotspot and must remain stopped. Same-account fake-backend and model feasibility work may proceed; protected principal authentication and deployment isolation remain separate acceptance gates. The three-UID test profile is not an end-user installation requirement. See [native Mac workflow](../spec/local-mac-development-v1.md). No model/package downloads are currently authorized.
+
 ## Recommendation
 
 Proceed with one local, four-bit model serving two modes: S1 classifies with thinking off, and S2 reassesses S1 escalations with thinking on under a bounded computation budget. The default is S0 → local S1 → local S2 → human when necessary; decisive results exit at each tier. Optional external S2A sits between local S2 and the human only when the principal enables it. Preserve the existing clinical-trial harness while introducing a replaceable local backend. Demonstrate useful accuracy, coverage, and latency with S2A disabled; external inference must not be needed to pass the default release gates.
