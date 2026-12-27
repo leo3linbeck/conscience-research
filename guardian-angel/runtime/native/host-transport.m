@@ -40,7 +40,7 @@ static BOOL GATransfer(int fd, void *bytes, size_t count, BOOL writing, uint64_t
     int ready = poll(&pollfd, 1, (int)((deadline - now) / 1000000ULL));
     if (ready < 0 && errno == EINTR) continue;
     if (ready <= 0 || (pollfd.revents & (POLLERR | POLLNVAL))) return NO;
-    ssize_t n = writing ? send(fd, bytes, count, 0) : recv(fd, bytes, count, 0);
+    ssize_t n = writing ? write(fd, bytes, count) : read(fd, bytes, count);
     if (n < 0 && (errno == EINTR || errno == EAGAIN)) continue;
     if (n <= 0) return NO;
     bytes = (char *)bytes + n; count -= (size_t)n;

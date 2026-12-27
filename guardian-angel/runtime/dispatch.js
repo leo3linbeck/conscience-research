@@ -9,7 +9,7 @@ class Dispatcher {
     Object.assign(this, { evaluator, approvals, ledger, execute, refresh });
     for (const r of ledger.records) if (['call-received', 'decision'].includes(r.type)) this.#used.add(r.callId);
   }
-  async submit(input) {
+  async submit(input, { beforeDispatch = () => {} } = {}) {
     const call = normalize(input);
     this.approvals.assertWorkflow(call.sessionId);
     if (this.#used.has(call.callId) || this.#active.has(call.sessionId) || this.#stopped.has(call.sessionId)) throw Error('workflow unavailable');
@@ -28,7 +28,7 @@ class Dispatcher {
         this.ledger.append({ type: 'outcome', callId: call.callId, status: 'unexecuted', disposition: 'pending', principalDecision: null });
         return { ...result, challenge };
       }
-      return await this.run(result);
+      return await this.run(result, undefined, beforeDispatch);
     } finally {
       if (![...this.#pending.values()].some(r => r.call.sessionId === call.sessionId)) this.#active.delete(call.sessionId);
     }
@@ -41,13 +41,20 @@ class Dispatcher {
     try { return await this.run(r, grant); }
     finally { this.#active.delete(r.call.sessionId); }
   }
-  async run(result, grant) {
+  async run(result, grant, beforeDispatch = () => {}) {
     const call = normalize(await this.refresh(structuredClone(result.call)));
     if (binding({ call, manifest: this.evaluator.local.manifest }) !== result.binding) throw Error('changed evidence or model');
     this.approvals.assertWorkflow(call.sessionId);
     const deadline = grant ? this.approvals.consume(grant, result.binding, call.sessionId) : null;
+    try { beforeDispatch(); }
+    catch (error) {
+      this.approvals.stop(call.sessionId);
+      this.ledger.append({ type: 'outcome', callId: call.callId, sessionId: call.sessionId, status: 'unexecuted', disposition: 'transport-unavailable' });
+      throw error;
+    }
     const dispatchId = randomUUID();
     this.ledger.append({ type: 'dispatch-start', dispatchId, callId: call.callId, sessionId: call.sessionId, binding: result.binding });
+    let effectStarted = false;
     try {
       // Durable intent can itself cross the deadline (e.g. slow fsync or sleep).
       // Recheck synchronously after that write, directly before invoking the host.
@@ -56,13 +63,15 @@ class Dispatcher {
         this.ledger.append({ type: 'outcome', dispatchId, callId: call.callId, sessionId: call.sessionId, status: 'unexecuted', disposition: 'expired' });
         return { ...result, disposition: 'expired' };
       }
+      beforeDispatch();
+      effectStarted = true;
       const output = await this.execute(call);
       this.ledger.append({ type: 'outcome', dispatchId, callId: call.callId, sessionId: call.sessionId, status: 'completed' });
       return { ...result, disposition: 'executed', output };
     } catch (error) {
       this.#stopped.add(call.sessionId);
       this.approvals.stop(call.sessionId);
-      this.ledger.append({ type: 'outcome', dispatchId, callId: call.callId, sessionId: call.sessionId, status: 'unknown' });
+      this.ledger.append({ type: 'outcome', dispatchId, callId: call.callId, sessionId: call.sessionId, status: effectStarted ? 'unknown' : 'unexecuted' });
       throw error;
     }
   }

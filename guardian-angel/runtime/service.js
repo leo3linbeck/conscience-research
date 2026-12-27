@@ -47,10 +47,10 @@ function createService({ directory, principalId, clock, local, budgets, s0, exec
       },
     }));
     return Object.freeze({
-      submit(input) {
+      submit(input, { beforeDispatch } = {}) {
         return operation(async () => {
           if (input.principalId !== principalId) throw Error('wrong principal');
-          const result = await dispatcher.submit(input);
+          const result = await dispatcher.submit(input, { beforeDispatch });
           if (result.challenge) pending.set(result.challenge.requestId, { call: result.call, challenge: result.challenge });
           // No nonce, execution grant, backend, ledger, or authority crosses to host.
           return { callId: result.call.callId, verdict: result.verdict, disposition: result.disposition || (result.verdict === 'ESCALATE' ? 'pending' : 'unexecuted') };

@@ -20,7 +20,7 @@ Built and tested on macOS 26.7.3 with installed SDK 27.3. `npm run build:transpo
 
 Two separate native processes under the development UID successfully exchange a host sentinel. Wrong expected UID, wrong client signature requirement, wrong server signature requirement, unsigned test client, forged principal operations, injected identity flags, boolean schema version, oversized frames, malformed JSON and a stalled partial frame produce no accepted sentinel. On architectures that refuse to launch unsigned code, the unsigned case demonstrates OS refusal rather than reaching the library's signature check. The local socket test requires permission to bind a temporary Unix socket; a restricted execution sandbox may deny it, in which case it must fail visibly, not be relabeled as passing.
 
-These are **cross-process, same-account** tests. A mismatched expected UID tests rejection; it is not a substitute for running real clients under different UIDs. No isolated service/principal accounts have been provisioned. No protected principal UI is present or enabled. The probe is not yet connected to the Node evaluator/service; it cannot execute a tool, consume a grant or certify host enforcement.
+These are **cross-process, same-account** tests. A mismatched expected UID tests rejection; it is not a substitute for running real clients under different UIDs. No isolated service/principal accounts have been provisioned. No protected principal UI is present or enabled. The original probe remains a sentinel. The subsequent [evaluator bridge](evaluator-bridge-v1.md) connects the authenticated transport to the common service in fake-backend tests; neither certifies host enforcement.
 
 ## Remaining acceptance
 
