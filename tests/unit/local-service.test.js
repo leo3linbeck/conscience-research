@@ -93,3 +93,17 @@ test('journal replacement and permission changes fail closed before appending', 
     assert.throws(() => ledger.append({ type: 'must-not-append' }), /unavailable/);
   }
 });
+test('admission contract with real service refuses actor approval and consumes principal decision once', async t => {
+  const { createAdmission } = require('../../guardian-angel/runtime/admission');
+  const f = fixture(t), host = createService(f.config), actor = {}, principal = {}, peers = new WeakMap();
+  peers.set(actor, { uid: 501, kernelVerified: true });
+  peers.set(principal, { uid: 502, kernelVerified: true, principalClientVerified: true, interactionProtected: true });
+  const router = createAdmission({ actorUid: 501, principalUid: 502, serviceUid: 503, authenticate: async c => peers.get(c), host, principal: f.principal });
+  await router.receive(actor, { schemaVersion: 1, method: 'submit', call: call() });
+  const pending = await router.receive(principal, { schemaVersion: 1, method: 'pending' });
+  const decision = { schemaVersion: 1, method: 'decide', requestId: pending[0].challenge.requestId, verdict: 'APPROVE' };
+  await assert.rejects(router.receive(actor, decision)); assert.equal(f.effects, 0);
+  await router.receive(principal, decision); assert.equal(f.effects, 1);
+  await assert.rejects(router.receive(principal, decision)); assert.equal(f.effects, 1);
+  f.principal.close();
+});
