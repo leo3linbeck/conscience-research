@@ -1,6 +1,6 @@
 # Local S1/S2 and optional external S2A: implementation workplan
 
-Status: Phase 0 completed on 2026-12-27; Phases 1–6 remain planned. See [Phase 0 evidence](../../PHASE0.md).
+Status: Phase 0 completed on 2026-12-27; Phase 1 has an initial offline contract implementation; its integration exit gate and Phases 2–6 remain pending. See [runtime contract/status](../spec/local-runtime-v1.md). See [Phase 0 evidence](../../PHASE0.md).
 Research baseline: `f663477`, before gift procurement. Phase 0 is preserved on `codex-initial-work`; `codex-local` carries the focused implementation files.
 Confirmed by the principal: Apple Silicon Macs first; core moral prohibitions remain fixed; personalization is limited to context, preferences, and thresholds. S1 runs with thinking off; escalation invokes S2 with thinking on using the same locally loaded model. External-model escalation is named S2A and is disabled by default; the principal may explicitly enable it and select its model and credentials. Default GA adjudication remains fully local. This supersedes the earlier proposal to disable S2 by default.
 

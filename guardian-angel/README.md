@@ -9,3 +9,5 @@ Shared S0, S1 and context modules live in `tests/harness/`; the installer copies
 Logs are diagnostic legacy logs, not a complete durable outcome ledger. Some error paths and host coverage remain integration work. Provider retry behavior differs by backend. S0 rejects its matched remote-code pipe patterns rather than passing them upward; S0 heuristics are not proofs that all allowed calls are safe. Model score text is advisory, not calibrated probability.
 
 `settings.json` is a minimal legacy hook example with no personal directory grants. Installation modifies the user's Claude configuration and is not needed to develop or test Phase 1. This branch has not been deployed as the user's enforcement hook.
+
+The [Phase 1 runtime contract](spec/local-runtime-v1.md) documents the new offline reference core, tests, and remaining service/host integration gates. This does not change the legacy installer or select remote backends for the local path.

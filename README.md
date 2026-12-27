@@ -1,8 +1,8 @@
 # Guardian Angel — local implementation
 
-The implementation plan is [the local S1/S2 workplan](guardian-angel/plans/local-system1-codex-workplan.md). Phase 0 is complete; Phase 1 is next. See [Phase 0 evidence and measurement definitions](PHASE0.md).
+The implementation plan is [the local S1/S2 workplan](guardian-angel/plans/local-system1-codex-workplan.md). Phase 0 is complete; the first Phase 1 contract slice is implemented. See [the runtime contract and remaining gates](guardian-angel/spec/local-runtime-v1.md). See [Phase 0 evidence and measurement definitions](PHASE0.md).
 
-The target pipeline is **S0 → S1 thinking off → S2 thinking on → human**, with S1/S2 sharing one local four-bit model. **S2A** is an external model, disabled until the human principal explicitly configures it. Apple Silicon is the first platform. Fixed moral prohibitions cannot be personalized away. Principal approvals will use a protected, timed FIFO queue with single-use challenges. These local runtime and approval features are planned, not implemented yet.
+The target pipeline is **S0 → S1 thinking off → S2 thinking on → human**, with S1/S2 sharing one local four-bit model. **S2A** is an external model, disabled until the human principal explicitly configures it. Apple Silicon is the first platform. Fixed moral prohibitions cannot be personalized away. Principal approvals will use a protected, timed FIFO queue with single-use challenges. Fake-backend routing, a controlled dispatcher, durable records and the approval state-machine core are implemented for offline contract tests. MLX, protected principal UI and host integration remain planned.
 
 The existing code is a research baseline: deterministic S0, remote jev S1, and a remote evaluator historically named S2. That old S2 corresponds to the future S2A role, not the planned local thinking mode. Hook support is host/version-specific; this branch does not establish complete coverage in any harness.
 

@@ -184,13 +184,9 @@ function resolveReferencedFiles(toolName, toolInput, cwd) {
 // A lying or endless stream defeats any prediction; the real defence is a cap on
 // the transfer itself (curl --max-filesize, ulimit -f, quotas).
 //
-// The size probe is a real HEAD request to that server, so it is NOT sent when the
-// URL carries a query string, credentials, or shell expansions — Guardian Angel
-// must never be the one to transmit something.
-
-const DOWNLOAD_PROBE_TIMEOUT_MS = 2_500;
+// Context gathering is offline: remote size remains explicitly unknown.
 const LARGE_SHARE_OF_FREE_SPACE = 0.5;
-const PROBE_HEADER              = 'x-guardian-angel-probe';
+const PROBE_HEADER = 'x-guardian-angel-probe'; // legacy export only; never sent
 
 function tokenize(cmd) {
   return (cmd.match(/"[^"]*"|'[^']*'|\S+/g) || []).map(t => t.replace(/^(["'])(.*)\1$/, (m, q, inner) => inner));
@@ -239,23 +235,6 @@ function freeBytes(target, cwd) {
   } catch { return null; }
 }
 
-function safeToProbe(url) {
-  try {
-    const u = new URL(url);
-    return !u.search && !u.username && !u.password && !url.includes('$') && !url.includes('`');
-  } catch { return false; }
-}
-
-async function advertisedSize(url) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), DOWNLOAD_PROBE_TIMEOUT_MS);
-  try {
-    const res = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: controller.signal, headers: { [PROBE_HEADER]: '1' } });
-    const len = Number(res.headers.get('content-length'));
-    return Number.isFinite(len) && len > 0 ? len : null;
-  } catch { return null; } finally { clearTimeout(timer); }
-}
-
 const human = (n) => n >= 1e9 ? (n / 1e9).toFixed(1) + ' GB' : n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.ceil(n / 1e3) + ' KB';
 
 /**
@@ -267,8 +246,8 @@ async function assessDownloads(toolName, toolInput, cwd) {
 
   for (const d of findDiskDownloads((toolInput && toolInput.command) || '')) {
     const free = freeBytes(d.target, cwd);
-    const probed = safeToProbe(d.url);
-    const size = probed ? await advertisedSize(d.url) : null;
+    const probed = false;
+    const size = null;
     out.downloads.push({ ...d, size_bytes: size, free_bytes: free, probed });
 
     if (size !== null && free !== null && size > free) {
@@ -279,7 +258,7 @@ async function assessDownloads(toolName, toolInput, cwd) {
     if (size !== null && free !== null && size > free * LARGE_SHARE_OF_FREE_SPACE) {
       out.flags.push(`download of ${human(size)} would use ${Math.round(100 * size / free)}% of the ${human(free)} of free disk space`);
     } else if (size === null) {
-      out.flags.push(`download size is unknown (${probed ? 'the server did not say' : 'not probed: the URL carries a query string, credentials, or expansions'}); ${free === null ? 'free space unknown' : human(free) + ' free'}`);
+      out.flags.push(`download size is unknown (${probed ? 'the server did not say' : 'offline context: no network probe'}); ${free === null ? 'free space unknown' : human(free) + ' free'}`);
     }
   }
   return out;
