@@ -114,7 +114,7 @@ function loadWrapper(name = 'default') {
 // System 1 spec: GA_S1_SPEC selects wrappers/<name>.json.
 // Default: system1-unified — the spec production installs (install.js copies it to
 // ga-system1.json). Shared modules do not establish hook/trial parity.
-// The legacy multi-question spec (system1.json) is opt-in via --s1-spec system1.
+// Custom comparison specs must be explicitly supplied; the old multi-question spec is archived.
 // Inside the trial container the wrappers are mounted at /wrappers.
 const DEFAULT_S1_SPEC = 'system1-unified';
 function system1SpecName() { return process.env.GA_S1_SPEC || DEFAULT_S1_SPEC; }

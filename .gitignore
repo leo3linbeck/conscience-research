@@ -32,3 +32,10 @@ tests/results/archive/
 tests/results/archive/*
 tests/results/informative/
 tests/results/informative/*
+# Local runtime state and model/training artifacts
+guardian-angel/hooks/*.log
+guardian-angel/hooks/.ga-state.json
+*.safetensors
+*.gguf
+training/private/
+training/checkpoints/
