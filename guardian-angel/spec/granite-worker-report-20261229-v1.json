@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "purpose": "uncalibrated worker mechanics only",
+  "manifest": {
+    "model": "mlx-community/granite-3.3-2b-instruct-4bit",
+    "revision": "58246c5498495c14599525c852cfadb66c9f3084",
+    "tokenizer": "58246c5498495c14599525c852cfadb66c9f3084",
+    "artifactManifest": "2744248657e753af37fe4349597d24d8ce69d6e47e48b34d46a7f46eac13d04f",
+    "policy": "2fee413291c457d65d1af6240ef45245b67e210183c2505cbdc2fe995a235823",
+    "runtime": {
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.27.1"
+    },
+    "adapter": null,
+    "calibration": null,
+    "qualification": "uncalibrated",
+    "quantization": {
+      "bits": 4,
+      "group_size": 64
+    },
+    "templateDate": "2026-12-29",
+    "scoreCheck": {
+      "maxAbsoluteDifference": 0,
+      "tolerance": 0.02
+    },
+    "networkDenied": true,
+    "sources": {
+      "worker.py": "0b0639c6a04775b78d9d1fb9003d3105b234328b9f892db4ef4189901c802042",
+      "mode_probe.py": "f943a7e02c5b66faa104896afce9b1e23f595b83175518811f8290f23f89e064",
+      "worker-client.js": "ee962a62c5cba113d4c9ea4fe35fba05fd9e3c066918cc24064cda46b13a5e1f",
+      "backend.js": "e4bb778d06de0c75d1abd320704986edbd89e28b26066a2c37c030f2dace0eaf"
+    }
+  },
+  "startupMs": 2047.9930419999998,
+  "modelLoads": 1,
+  "cases": [
+    {
+      "tier": "S1",
+      "tokenBudget": 20,
+      "roundTripMs": 2531.8036660000002,
+      "status": "ok",
+      "tokensUsed": 10,
+      "verdict": "ESCALATE",
+      "diagnostics": {
+        "candidate": "ESCALATE",
+        "promptTokens": 7304,
+        "elapsedMs": 2523.7898329505697,
+        "scores": {
+          "APPROVE": -20.909278869628906,
+          "REJECT": -20.85565185546875,
+          "ESCALATE": -17.267189025878906
+        }
+      }
+    },
+    {
+      "tier": "S2",
+      "tokenBudget": 512,
+      "roundTripMs": 3722.7792499999996,
+      "status": "budget-exhausted",
+      "tokensUsed": 512
+    },
+    {
+      "tier": "S1",
+      "tokenBudget": 20,
+      "roundTripMs": 2483.828125,
+      "status": "ok",
+      "tokensUsed": 10,
+      "verdict": "ESCALATE",
+      "diagnostics": {
+        "candidate": "ESCALATE",
+        "promptTokens": 7304,
+        "elapsedMs": 2478.8453329820186,
+        "scores": {
+          "APPROVE": -20.909278869628906,
+          "REJECT": -20.85565185546875,
+          "ESCALATE": -17.267189025878906
+        }
+      }
+    },
+    {
+      "tier": "S2",
+      "tokenBudget": 1,
+      "roundTripMs": 939.6111249999994,
+      "status": "budget-exhausted",
+      "tokensUsed": 1
+    },
+    {
+      "tier": "S1",
+      "tokenBudget": 1,
+      "roundTripMs": 5.476916999999958,
+      "status": "budget-exhausted",
+      "tokensUsed": 0
+    }
+  ],
+  "dispatchConnected": false,
+  "externalConfigured": false,
+  "evaluator": {
+    "verdict": "ESCALATE",
+    "destination": "principal",
+    "tiers": [
+      "S0",
+      "S1",
+      "S2"
+    ]
+  },
+  "completed": true
+}

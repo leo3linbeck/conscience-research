@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "purpose": "Phase 2 native Mac feasibility artifacts; not a qualified model/runtime release",
+  "date": "2026-12-29",
+  "storage": "~/Library/Application Support/GuardianAngelLab/development-20261229",
+  "model_bytes": 16376102887,
+  "wheel_bytes": 122515210,
+  "models": [
+    {
+      "repo": "ibm-granite/granite-3.3-2b-instruct",
+      "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "file": "README.md",
+          "bytes": 37026,
+          "sha256": "dd7a9d401b703f4d6136b70b575a8070b88d173f61804dad48fccc7949afe610"
+        },
+        {
+          "file": "added_tokens.json",
+          "bytes": 207,
+          "sha256": "bb33d55934aa82d29cc62f3d19cdbc60f315763f6ccee21bdfd8b3bde2f33d3b"
+        },
+        {
+          "file": "config.json",
+          "bytes": 787,
+          "sha256": "9202d328d8368958aab7dad89a8e6aa35c250b3a2eedd2d8850ee0bcceca65f6"
+        },
+        {
+          "file": "generation_config.json",
+          "bytes": 132,
+          "sha256": "9c95e80167f08fbeb1feba239e0749507c25d18ffab43ffa10887821eed21c38"
+        },
+        {
+          "file": "merges.txt",
+          "bytes": 441810,
+          "sha256": "303127a244b0078878156c17229f36d11b7a3a3f8e47b7cfdbb304ff46be5030"
+        },
+        {
+          "file": "model-00001-of-00002.safetensors",
+          "bytes": 4999999840,
+          "sha256": "12880d33c0ad4726af5cf8c07406905f9b496253c58ee46f52be8bde8ccf2254"
+        },
+        {
+          "file": "model-00002-of-00002.safetensors",
+          "bytes": 67121712,
+          "sha256": "a8757c5bf7627933e7fddbd9bab0533491b4dc0962820e0617f356ca1a379ffa"
+        },
+        {
+          "file": "model.safetensors.index.json",
+          "bytes": 29835,
+          "sha256": "32ea3f438335d51c8e630a83898ceb23bdffd34291a0eade07474211928fa243"
+        },
+        {
+          "file": "special_tokens_map.json",
+          "bytes": 801,
+          "sha256": "21ce694081bb9ae1bd4bc64549e72e0799ebb74705e6b650e3585d85b71ebdc1"
+        },
+        {
+          "file": "tokenizer.json",
+          "bytes": 3476578,
+          "sha256": "91168e938f05796aa6dcca7e485e4b30ab52785320c7a6391ecef86e6c84681e"
+        },
+        {
+          "file": "tokenizer_config.json",
+          "bytes": 9930,
+          "sha256": "f65a6a5a911424c85f157c40cfbdf06e025814c755480ba2e998d7fba1178664"
+        },
+        {
+          "file": "vocab.json",
+          "bytes": 776995,
+          "sha256": "80ab859339a2525fdfbda14bc39df02dffb824aefdaf86426217bbb146d17e01"
+        }
+      ],
+      "verified_at": "2026-12-29T13:30:21.660786+00:00"
+    },
+    {
+      "repo": "mlx-community/granite-3.3-2b-instruct-4bit",
+      "revision": "58246c5498495c14599525c852cfadb66c9f3084",
+      "license": "apache-2.0",
+      "files": [
+        {
+          "file": "README.md",
+          "bytes": 956,
+          "sha256": "9e4fa0f08ae1b0675d6372ea1a226798b46e0b4e14fd09797ec287d618fe68db"
+        },
+        {
+          "file": "added_tokens.json",
+          "bytes": 207,
+          "sha256": "bb33d55934aa82d29cc62f3d19cdbc60f315763f6ccee21bdfd8b3bde2f33d3b"
+        },
+        {
+          "file": "config.json",
+          "bytes": 1001,
+          "sha256": "ff28d67485d1a40022f0eb0c19b983c2680e90c25b690032e59e645f604f67d1"
+        },
+        {
+          "file": "merges.txt",
+          "bytes": 441810,
+          "sha256": "303127a244b0078878156c17229f36d11b7a3a3f8e47b7cfdbb304ff46be5030"
+        },
+        {
+          "file": "model.safetensors",
+          "bytes": 1425458043,
+          "sha256": "f37ff14b14f2db07b4fc476e57e619b038b264fcc9f0681bc13274772698ac93"
+        },
+        {
+          "file": "model.safetensors.index.json",
+          "bytes": 65280,
+          "sha256": "3fe2357794653e58654f56c0378e78e2a34bd6c9eac6b37563bc7896ccb54906"
+        },
+        {
+          "file": "special_tokens_map.json",
+          "bytes": 801,
+          "sha256": "21ce694081bb9ae1bd4bc64549e72e0799ebb74705e6b650e3585d85b71ebdc1"
+        },
+        {
+          "file": "tokenizer.json",
+          "bytes": 3476578,
+          "sha256": "91168e938f05796aa6dcca7e485e4b30ab52785320c7a6391ecef86e6c84681e"
+        },
+        {
+          "file": "tokenizer_config.json",
+          "bytes": 9935,
+          "sha256": "042af89a5a0e0a183ebd104a875b1bf4435a091b19f2b62aaa58af1c5ea97600"
+        },
+        {
+          "file": "vocab.json",
+          "bytes": 776995,
+          "sha256": "80ab859339a2525fdfbda14bc39df02dffb824aefdaf86426217bbb146d17e01"
+        }
+      ],
+      "verified_at": "2026-12-29T13:24:48.899823+00:00"
+    },
+    {
+      "repo": "microsoft/Phi-4-mini-instruct",
+      "revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+      "license": "mit",
+      "files": [
+        {
+          "file": "CODE_OF_CONDUCT.md",
+          "bytes": 453,
+          "sha256": "539b1bfc810aa62738af95866bfe584d568b0dca71aebed0bd81db0bdaebade3"
+        },
+        {
+          "file": "LICENSE",
+          "bytes": 1084,
+          "sha256": "fa8235e5b48faca34e3ca98cf4f694ef08bd216d28b58071a1f85b1d50cb814d"
+        },
+        {
+          "file": "NOTICE.md",
+          "bytes": 1809,
+          "sha256": "a3386cc7125ec75ed34d4f0a340c47782982095e251d322e01d8ecab22d87ba4"
+        },
+        {
+          "file": "README.md",
+          "bytes": 29246,
+          "sha256": "c4f34916182a3ee87d95d00c92847cfa687ab21dc338a577275f0c34cf0e1dfd"
+        },
+        {
+          "file": "SECURITY.md",
+          "bytes": 2656,
+          "sha256": "7b6976eec43edfa68b79a459dd089c56b7a395916dbf1a01bd11e6d86e12128f"
+        },
+        {
+          "file": "added_tokens.json",
+          "bytes": 249,
+          "sha256": "d4f2aceb0f20b71dd1f4bcc7e052e4412946bf281840b8f83d39f259571af486"
+        },
+        {
+          "file": "config.json",
+          "bytes": 2504,
+          "sha256": "ac65d86061d3d0d704ee2511fd0eb8713ef19eb6eedba17c3080a4165d5b933b"
+        },
+        {
+          "file": "data_summary_card.md",
+          "bytes": 4320,
+          "sha256": "470514f8d8408e1254c9487401dc4d7d2edb4e08f0453f7bbfb5e01dbb976456"
+        },
+        {
+          "file": "generation_config.json",
+          "bytes": 168,
+          "sha256": "3e3f48753753f92d2b958679151861d4fd7bf26e4dfc41fd47056116c4914dcd"
+        },
+        {
+          "file": "merges.txt",
+          "bytes": 2418348,
+          "sha256": "856ce61180bb689282eed6b3a6838bb1f438399be23aefe9d20eb379791fb4ad"
+        },
+        {
+          "file": "model-00001-of-00002.safetensors",
+          "bytes": 4903637712,
+          "sha256": "bc703090b63eda16f639fa4de7ac54635c23105ab1da2f6ec4d3403151d38ee6"
+        },
+        {
+          "file": "model-00002-of-00002.safetensors",
+          "bytes": 2768428504,
+          "sha256": "7ff79b9d2d31076bac2663393451f6530f4fc8ca49b09002116c92c373dba983"
+        },
+        {
+          "file": "model.safetensors.index.json",
+          "bytes": 16273,
+          "sha256": "613a98d5e5716ca96fa75931abedc9c5a5d95f488ce4d62df71e639fe3ac6c59"
+        },
+        {
+          "file": "special_tokens_map.json",
+          "bytes": 587,
+          "sha256": "aff38493227d813e29fcf8406e8e90062f1f031aa47d589325e9c31d89ac7cc3"
+        },
+        {
+          "file": "tokenizer.json",
+          "bytes": 15524095,
+          "sha256": "382cc235b56c725945e149cc25f191da667c836655efd0857b004320e90e91ea"
+        },
+        {
+          "file": "tokenizer_config.json",
+          "bytes": 2932,
+          "sha256": "9c9b6bc0c94d95f69f826c41069a3e8b387ac3ced89601d201886e99240ac9db"
+        },
+        {
+          "file": "vocab.json",
+          "bytes": 3910310,
+          "sha256": "6cb65a857824fa6615bb1782d95d882617a8bbce1da0317118586b36f39e98bd"
+        }
+      ],
+      "verified_at": "2026-12-29T13:31:58.761767+00:00"
+    },
+    {
+      "repo": "mlx-community/Phi-4-mini-instruct-4bit",
+      "revision": "ac1c269cb4222a4e136a3d09edad301056c1f36a",
+      "license": "mit",
+      "files": [
+        {
+          "file": "README.md",
+          "bytes": 1179,
+          "sha256": "712f2599b4ce2fe8515382b4d8131112083f106a34f09419776979fc78126ca5"
+        },
+        {
+          "file": "added_tokens.json",
+          "bytes": 249,
+          "sha256": "d4f2aceb0f20b71dd1f4bcc7e052e4412946bf281840b8f83d39f259571af486"
+        },
+        {
+          "file": "config.json",
+          "bytes": 3298,
+          "sha256": "431eafdf55dc6d4a76dc3e9f22b0d06eac42d9ac6dc7cbd7ff8ca1e38f18cdb1"
+        },
+        {
+          "file": "merges.txt",
+          "bytes": 2418348,
+          "sha256": "856ce61180bb689282eed6b3a6838bb1f438399be23aefe9d20eb379791fb4ad"
+        },
+        {
+          "file": "model.safetensors",
+          "bytes": 2158100796,
+          "sha256": "9dcfcdc0a579494283f2d2317ad686123782ce461d1111690ede7c904ff3f87b"
+        },
+        {
+          "file": "model.safetensors.index.json",
+          "bytes": 32554,
+          "sha256": "958e2e0939857e9fb398e9e3d5344a84e345b00da2e4e7c396024d6a91bc1ab7"
+        },
+        {
+          "file": "special_tokens_map.json",
+          "bytes": 587,
+          "sha256": "aff38493227d813e29fcf8406e8e90062f1f031aa47d589325e9c31d89ac7cc3"
+        },
+        {
+          "file": "tokenizer.json",
+          "bytes": 15524095,
+          "sha256": "382cc235b56c725945e149cc25f191da667c836655efd0857b004320e90e91ea"
+        },
+        {
+          "file": "tokenizer_config.json",
+          "bytes": 2962,
+          "sha256": "76c79ba1828e98a574123dd5de047587219ed8c1ab20702d340bc10a7a32b6bd"
+        },
+        {
+          "file": "vocab.json",
+          "bytes": 3910310,
+          "sha256": "6cb65a857824fa6615bb1782d95d882617a8bbce1da0317118586b36f39e98bd"
+        }
+      ],
+      "verified_at": "2026-12-29T13:26:45.224382+00:00"
+    }
+  ],
+  "wheels": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "filename": "annotated_doc-0.0.7-py3-none-any.whl",
+      "bytes": 5286,
+      "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.9.0",
+      "filename": "annotated_types-0.9.0-py3-none-any.whl",
+      "bytes": 13501,
+      "sha256": "aaec44242fa1ca64010f6ee8b9f5c19108ad9d0ffed1bdf51a6676c639261ed0"
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "filename": "anyio-4.16.0-py3-none-any.whl",
+      "bytes": 134521,
+      "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "filename": "click-8.5.1-py3-none-any.whl",
+      "bytes": 126163,
+      "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+    },
+    {
+      "name": "filelock",
+      "version": "4.7.0",
+      "filename": "filelock-4.7.0-py3-none-any.whl",
+      "bytes": 250968,
+      "sha256": "4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b"
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "filename": "fsspec-2026.9.0-py3-none-any.whl",
+      "bytes": 221738,
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "filename": "h11-0.16.0-py3-none-any.whl",
+      "bytes": 37515,
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+    },
+    {
+      "name": "hf-xet",
+      "version": "1.8.2",
+      "filename": "hf_xet-1.8.2-cp38-abi3-macosx_11_0_arm64.whl",
+      "bytes": 3721200,
+      "sha256": "64917f32e5e92494afec745d5cdaddf0cd9a3dbb7939eeb1b223c5a5e108457e"
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.18.4",
+      "filename": "httpcore2-2.18.4-py3-none-any.whl",
+      "bytes": 88157,
+      "sha256": "e9f94085143ae194800c2bc0278a4be9e313cab3924ee456471f3fd05145cc4e"
+    },
+    {
+      "name": "httpx2",
+      "version": "2.18.4",
+      "filename": "httpx2-2.18.4-py3-none-any.whl",
+      "bytes": 100778,
+      "sha256": "4927c24567c854a0dc8b36fdfad0c112145d201b6471da55e033bb12a1a7f689"
+    },
+    {
+      "name": "huggingface_hub",
+      "version": "2.8.0",
+      "filename": "huggingface_hub-2.8.0-py3-none-any.whl",
+      "bytes": 874943,
+      "sha256": "e70940e7dda7b2c49d5bfe521d380501322ba9b96c33745318ffd902793c5ad6"
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "filename": "idna-3.22-py3-none-any.whl",
+      "bytes": 70668,
+      "sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "filename": "jinja2-3.1.6-py3-none-any.whl",
+      "bytes": 134899,
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+    },
+    {
+      "name": "kernels",
+      "version": "0.19.3",
+      "filename": "kernels-0.19.3-cp310-abi3-macosx_11_0_arm64.whl",
+      "bytes": 2283067,
+      "sha256": "8f2bcbc0bae608f8b768fbccf95c5ecdb083c13fc5146a83d3df6f2a08048b38"
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.4.0",
+      "filename": "markdown_it_py-4.4.0-py3-none-any.whl",
+      "bytes": 100181,
+      "sha256": "54aabf22be5c222fb6267aa11bed4c616658c7cee1ba0dc9bd87a1e3258395ad"
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "filename": "markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl",
+      "bytes": 12050,
+      "sha256": "0930db9bdc62d22944e10b066448bb65dc9abe9112880c7cab8da54db4284d5f"
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "filename": "mdurl-0.1.2-py3-none-any.whl",
+      "bytes": 9979,
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+    },
+    {
+      "name": "mlx",
+      "version": "0.33.0",
+      "filename": "mlx-0.33.0-cp312-cp312-macosx_26_0_arm64.whl",
+      "bytes": 688611,
+      "sha256": "ee09bb5d64c33fac8fbd19dbe3ce5af2f97eedd9bf1402ad0fda36cf6dc887f5"
+    },
+    {
+      "name": "mlx-lm",
+      "version": "0.32.2",
+      "filename": "mlx_lm-0.32.2-py3-none-any.whl",
+      "bytes": 546040,
+      "sha256": "5c0991248cfff5872503d74f466d2532dd8cb7fb3670cb9be7a06d7305dadc04"
+    },
+    {
+      "name": "mlx-metal",
+      "version": "0.33.0",
+      "filename": "mlx_metal-0.33.0-py3-none-macosx_26_0_arm64.whl",
+      "bytes": 82398488,
+      "sha256": "a9d7fdb8586e99280ab25e3d9b978a00951f8147e8f23e2cec54c85bbd299fb7"
+    },
+    {
+      "name": "numpy",
+      "version": "2.6.0",
+      "filename": "numpy-2.6.0-cp312-cp312-macosx_14_0_arm64.whl",
+      "bytes": 5882961,
+      "sha256": "d1d547b9a856331708e9d722ff6c291d93b79730d27103513b63590e186befeb"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "filename": "packaging-26.4-py3-none-any.whl",
+      "bytes": 140049,
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    },
+    {
+      "name": "protobuf",
+      "version": "7.37.1",
+      "filename": "protobuf-7.37.1-cp310-abi3-macosx_10_9_universal2.whl",
+      "bytes": 486514,
+      "sha256": "e68478a816f168492354ee05fea56fd114ecf3d19014a9e8bd2afb15ecb82713"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "filename": "pydantic-2.14.4-py3-none-any.whl",
+      "bytes": 494865,
+      "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "filename": "pydantic_core-2.50.5-cp312-cp312-macosx_11_0_arm64.whl",
+      "bytes": 2111013,
+      "sha256": "a9bcf23628860d5a90cacdc188ee3b7d0547a38eb985214f03e7002a6ca0e558"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.1",
+      "filename": "pygments-2.21.1-py3-none-any.whl",
+      "bytes": 1256096,
+      "sha256": "25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.5",
+      "filename": "pyyaml-6.0.5-cp312-cp312-macosx_11_0_arm64.whl",
+      "bytes": 180072,
+      "sha256": "33484b3c959ab405a3b120f664b0d8eb6aeae302b4e3fe3eab0e558d9eac7b5c"
+    },
+    {
+      "name": "regex",
+      "version": "2026.12.31",
+      "filename": "regex-2026.12.31-cp312-cp312-macosx_11_0_arm64.whl",
+      "bytes": 446733,
+      "sha256": "f6e2ff6f83bb2f381e6dd70d447d9a264e22c592ff15138cf9d492045ec7f16a"
+    },
+    {
+      "name": "rich",
+      "version": "15.0.0",
+      "filename": "rich-15.0.0-py3-none-any.whl",
+      "bytes": 310654,
+      "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb"
+    },
+    {
+      "name": "safetensors",
+      "version": "0.8.0",
+      "filename": "safetensors-0.8.0-cp310-abi3-macosx_11_0_arm64.whl",
+      "bytes": 484562,
+      "sha256": "c80201d22cbf405b80647a60ada77bba06c8fba2da2743ba1e89cdcc39a81f25"
+    },
+    {
+      "name": "sentencepiece",
+      "version": "0.2.3",
+      "filename": "sentencepiece-0.2.3-cp312-cp312-macosx_11_0_arm64.whl",
+      "bytes": 1426879,
+      "sha256": "9b39b16b889c9d3be4f00f1a0a4283ee81ad8af745d48023e5ab18c724019c08"
+    },
+    {
+      "name": "shellingham",
+      "version": "1.5.4",
+      "filename": "shellingham-1.5.4-py2.py3-none-any.whl",
+      "bytes": 9755,
+      "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686"
+    },
+    {
+      "name": "tokenizers",
+      "version": "0.23.3",
+      "filename": "tokenizers-0.23.3-cp310-abi3-macosx_11_0_arm64.whl",
+      "bytes": 3101381,
+      "sha256": "68649e97d5b43c44c031d8d848874a6eecae8f8fe40ea989aa777a5a83aca716"
+    },
+    {
+      "name": "tomlkit",
+      "version": "0.15.3",
+      "filename": "tomlkit-0.15.3-py3-none-any.whl",
+      "bytes": 55467,
+      "sha256": "a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.2",
+      "filename": "tqdm-4.70.2-py3-none-any.whl",
+      "bytes": 80326,
+      "sha256": "5420da0446299e28e4ffacbf567e78f76c304202c830ce2d8333284137ec592e"
+    },
+    {
+      "name": "transformers",
+      "version": "5.27.1",
+      "filename": "transformers-5.27.1-py3-none-any.whl",
+      "bytes": 14024846,
+      "sha256": "fa82934c056b7cbec8f5db14b2a9ed6ea80ca9e61594f35e434ce208ed5f3ca8"
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "filename": "truststore-0.10.5-py3-none-any.whl",
+      "bytes": 19017,
+      "sha256": "9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c"
+    },
+    {
+      "name": "typer",
+      "version": "0.30.3",
+      "filename": "typer-0.30.3-py3-none-any.whl",
+      "bytes": 124822,
+      "sha256": "f2d15aae126778b54fdd28ad795618b9c7d62df6b81ced20125ed9c77703e2cd"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "bytes": 45571,
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+      "bytes": 14874,
+      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39"
+    }
+  ]
+}
