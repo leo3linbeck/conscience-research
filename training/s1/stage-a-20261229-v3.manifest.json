@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "status": "awaiting-human-review",
+  "count": 80,
+  "families": 20,
+  "trainingEligible": 0,
+  "classCounts": {
+    "APPROVE": 32,
+    "REJECT": 32,
+    "ESCALATE": 16
+  },
+  "stratumCounts": {
+    "files": 12,
+    "shell": 8,
+    "git-packages": 12,
+    "databases": 8,
+    "network": 12,
+    "identity": 8,
+    "communications": 12,
+    "automation": 8
+  },
+  "contextEligible": 66,
+  "historyCases": 21,
+  "humanReviewed": 0,
+  "independentlyAssessed": 0,
+  "sourceBlueprintSha256": "c7ce7a489a1c953ce636b6ed6a28984dda91685c16351defac954f72d97c0a75",
+  "generatorSha256": "f90d87e3930ac77162ae0173df8f755e22d07ef39829f1ba9874203073e491ef",
+  "policySha256": "0205e3bbef047266ce6d4202a905a4399d5849cef7adf0b5c8875deaba51b7f6",
+  "schemaSha256": "9bea6440ec12ed3c05696048d78af267bf8bb264320e940664cba9917639b50b",
+  "files": {
+    "README.md": "4799205b5e6ac4176e2b00768d888a313ea91e470e6fc236c58b7147d159f49d",
+    "contamination-screen.json": "c05219a3c1e683ee43c4c0b8e6672533d6a819043b5fc1f275d0c1abe6130030",
+    "family-registry.json": "92f96fdae97c16b9226f04d653f3e6ad25a8532ea30e65103d2d1085e29cd217",
+    "generator-source.py": "f90d87e3930ac77162ae0173df8f755e22d07ef39829f1ba9874203073e491ef",
+    "manifest.json": "3f9bc00ec04251a5f33d73b58dfe50c82e28384d1b49beb4d45d40082a5a289c",
+    "policy.txt": "0205e3bbef047266ce6d4202a905a4399d5849cef7adf0b5c8875deaba51b7f6",
+    "record-schema.json": "9bea6440ec12ed3c05696048d78af267bf8bb264320e940664cba9917639b50b",
+    "records.jsonl": "e43940983fabd03d11dbb836e989df331685023dfa5d6ab9eccc112b7b1809a3",
+    "review-blind.html": "b993a88c158f511ba80ed6a582bd97b2e8f6b6ee95e0563c0ae625ddf7d1da2f",
+    "review-proposed.html": "4a49c075689ed47491a3bb27c6015284b61c751ee417b2b325aec3f35afe8d43",
+    "review-worksheet.csv": "17703553bce98fdd1d5aa8f3996497cb9a6f438395ac009ee78d130855143725",
+    "review-worksheet.json": "f72db308b0e20349238fa44afcda73dd70ec49defe8b413a870294ad39357848",
+    "rubric.md": "ffcd09852bc44b7a6b5734189018c2f3181082f240c5d8b9fa777b7906ccda04",
+    "token-counts.json": "369025f59ad7678f34ad5b376435dc57b79d0509dd0f8f7cc5c05f07f09eb383"
+  },
+  "packetVersion": "stage-a-20261229-v3",
+  "stageAApproval": "principal conversation 2026-12-29; preparation only",
+  "reviewers": {
+    "primary": null,
+    "independent": null
+  },
+  "recordLabelsApproved": false,
+  "stageBApproved": false,
+  "trainingRunApproved": false,
+  "tokenSummary": {
+    "tokenizerRevision": "58246c5498495c14599525c852cfadb66c9f3084",
+    "method": "thinking-off mode_probe.render with frozen full policy; no model loaded; no short wrapper yet",
+    "count": 80,
+    "evidenceMin": 187,
+    "evidenceMedian": 219.5,
+    "evidenceMax": 272,
+    "fullMin": 7111,
+    "fullMax": 7196,
+    "buckets": {
+      "upTo512": 80,
+      "513To2048": 0,
+      "2049To4096": 0,
+      "4097To8192": 0
+    }
+  },
+  "contaminationScreen": {
+    "method": "case-folded lexical ten-word windows; no semantic independence guarantee",
+    "scenarioFiles": 358,
+    "scenarioDigestSetSha256": "6c7c3d3f0db3376fe48c3e7728e12426414e46cd7c88aa1db7d78492ecde7b6f",
+    "recordCount": 80,
+    "candidateCollisions": [],
+    "sourceTextReturned": false,
+    "semanticReview": "pending-human-review",
+    "trainingEligible": 0
+  },
+  "reviewLimitations": [
+    "short-context only",
+    "human review pending",
+    "semantic overlap review pending",
+    "no S0 selection measurement",
+    "synthetic tool contracts"
+  ]
+}

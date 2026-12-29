@@ -6,7 +6,7 @@ Confirmed by the principal: Apple Silicon Macs first; core moral prohibitions re
 
 ## Current development environment
 
-The principal selected direct native development on the existing M5 Max Mac. The VM download was cancelled on a hotspot and must remain stopped. Same-account fake-backend and model feasibility work may proceed; protected principal authentication and deployment isolation remain separate acceptance gates. The three-UID test profile is not an end-user installation requirement. See [native Mac workflow](../spec/local-mac-development-v1.md). On 2026-12-29 the principal authorized required large model/runtime downloads over Wi-Fi, stored outside the repository. This does not resume the VM or authorize corpus generation or personal-adapter training.
+The principal selected direct native development on the existing M5 Max Mac. The VM download was cancelled on a hotspot and must remain stopped. Same-account fake-backend and model feasibility work may proceed; protected principal authentication and deployment isolation remain separate acceptance gates. The three-UID test profile is not an end-user installation requirement. See [native Mac workflow](../spec/local-mac-development-v1.md). On 2026-12-29 the principal authorized required large model/runtime downloads over Wi-Fi, stored outside the repository. This does not resume the VM or authorize full-corpus generation or personal-adapter training. On 2026-12-29 the principal approved [Stage A of the S1 LoRA dataset plan](s1-lora-dataset-generation-v1.md): a rubric/schema, family registry and 80-call review packet, including recipient-specific destination verification and evidence-based console audience treatment. Training and pilot expansion remain separate gates.
 
 ## Recommendation
 
