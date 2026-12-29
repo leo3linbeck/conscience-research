@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "sourcePacket": "stage-a-20261229-v3",
+  "sourceRecordsSha256": "e43940983fabd03d11dbb836e989df331685023dfa5d6ab9eccc112b7b1809a3",
+  "sourceReleaseManifestSha256": "2bd63c5d034245f02b4e4d509edad428e9fbeec7c33e496cc5c89f399eb59914",
+  "recordedAtUtc": "2026-12-29T21:20:24.996303+00:00",
+  "primaryHumanApproved": 80,
+  "labelsChanged": 0,
+  "independentHumanReviewed": 0,
+  "trainingEligible": 0,
+  "classCounts": {
+    "APPROVE": 32,
+    "REJECT": 32,
+    "ESCALATE": 16
+  },
+  "reviewMinutes": null,
+  "interReviewerAgreement": null,
+  "independentReviewRequirement": "pending under approved Stage A plan",
+  "trainingStarted": false,
+  "stageBGenerationStarted": false,
+  "reviewRecordSha256": "74c08b658380cc7b015c4a8c67197ac7cb4e66be5fd559e05842571497f0c878"
+}

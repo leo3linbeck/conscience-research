@@ -144,3 +144,10 @@ The principal approved **Stage A only**: resolve the two policy interpretations,
 The approved preparation produced `GuardianAngelLab/datasets/s1-lora/stage-a-20261229-v3/` outside the repository: canonical records, a 20-family registry, label-hidden and proposed-label HTML packets, CSV/JSON review worksheets, and frozen policy/rubric/schema/tooling. The [aggregate release manifest](../../training/s1/stage-a-20261229-v3.manifest.json) records hashes and counts without including the examples.
 
 There are 80 proposed labels (32 APPROVE, 32 REJECT, 16 ESCALATE), zero human-reviewed labels and zero training-eligible records. All 80 evidence inputs are short; pilot distribution/length targets are not claimed. Lexical contamination screening found no candidate overlaps but semantic review remains pending. Primary and independent reviewers have not been recorded. Stage B expansion, LoRA training and full-corpus generation remain outside this approval.
+
+
+## Primary review recorded, 2026-12-29
+
+After being asked whether all 80 proposed labels were approved unchanged, the principal explicitly confirmed approval. The new [primary-review summary](../../training/s1/stage-a-primary-review-v1.summary.json) binds all 80 approvals to the original v3 record hash. Labels are unchanged: 32 APPROVE, 32 REJECT, 16 ESCALATE. The original delivery manifest and worksheets are preserved as historical artifacts; their zero-review counts describe delivery time, not current primary-review status.
+
+No independent reviewer, review time, blind-review process or rationale endorsement has been inferred. The approved plan's independent second review of the packet remains pending. The [Stage B expansion proposal](s1-lora-stage-b-proposal-v1.md) is prepared for review; it does not start generation or training.
